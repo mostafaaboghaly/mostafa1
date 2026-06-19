@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتب المصطفي للعقارات | الرئيسية</title>
+    <meta name="description" content="مكتب المصطفي للعقارات - خيارك الأول لبيع وتأجير العقارات الفاخرة.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">المصطفي <span>للعقارات</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#properties">عقاراتنا</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+                <li><a href="admin.html" class="btn btn-primary" style="margin-right: 20px;">لوحة الإدارة</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>اكتشف منزل أحلامك</h1>
+            <p>مكتب المصطفي للعقارات يقدم لك أفضل الخيارات المتاحة للبيع والإيجار بأفضل الأسعار وأرقى التصاميم.</p>
+            <a href="#properties" class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2.5rem;">تصفح العقارات</a>
+        </div>
+    </section>
+
+    <section id="properties" class="container">
+        <h2 class="section-title">أحدث العقارات</h2>
+        
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <button class="btn btn-primary" onclick="filterProperties('all')">الكل</button>
+            <button class="btn" style="background: rgba(255,255,255,0.1); color: #fff; margin-right: 10px;" onclick="filterProperties('sale')">للبيع</button>
+            <button class="btn" style="background: rgba(255,255,255,0.1); color: #fff; margin-right: 10px;" onclick="filterProperties('rent')">للإيجار</button>
+        </div>
+
+        <div id="properties-grid" class="properties-grid">
+            <!-- Properties will be injected here via app.js -->
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 class="logo" style="justify-content: center; margin-bottom: 1rem;">المصطفي <span>للعقارات</span></h2>
+            <p>جميع الحقوق محفوظة &copy; 2026 مكتب المصطفي للعقارات</p>
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

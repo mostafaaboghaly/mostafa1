@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة | مكتب المصطفي</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="admin-login">
+        <div class="login-box">
+            <h2 style="margin-bottom: 2rem; color: var(--primary-color);">تسجيل الدخول للإدارة</h2>
+            <div class="input-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" placeholder="أدخل كلمة المرور..." onkeypress="if(event.key === 'Enter') checkPassword()">
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="checkPassword()">دخول</button>
+            <p id="login-error" style="color: var(--danger-color); margin-top: 1rem; display: none;">كلمة المرور غير صحيحة!</p>
+            <div style="margin-top: 1.5rem;">
+                <a href="index.html" style="font-size: 0.9rem;">العودة للرئيسية</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden initially) -->
+    <div id="admin-dashboard" class="hidden">
+        <header>
+            <div class="navbar" style="padding: 1rem 5%;">
+                <div class="logo">المصطفي <span>الإدارة</span></div>
+                <div class="nav-links">
+                    <a href="index.html">زيارة الموقع</a>
+                    <button class="btn btn-danger" onclick="logout()">تسجيل خروج</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container admin-grid">
+            
+            <!-- Add/Edit Form -->
+            <div class="admin-form-panel">
+                <h3 id="form-title" style="margin-bottom: 1.5rem; color: var(--primary-color);">إضافة عقار جديد</h3>
+                <form id="property-form" onsubmit="saveProperty(event)">
+                    <input type="hidden" id="prop-id">
+                    
+                    <div class="input-group">
+                        <label for="prop-title">عنوان العقار</label>
+                        <input type="text" id="prop-title" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="prop-type">النوع</label>
+                        <select id="prop-type" required>
+                            <option value="rent">للإيجار</option>
+                            <option value="sale">للبيع</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="prop-price">السعر (جنيه)</label>
+                        <input type="text" id="prop-price" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="prop-image">رابط الصورة (URL)</label>
+                        <input type="url" id="prop-image" placeholder="https://..." required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="prop-desc">الوصف</label>
+                        <textarea id="prop-desc" rows="4" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">حفظ العقار</button>
+                    <button type="button" id="cancel-btn" class="btn hidden" style="width: 100%; background: rgba(255,255,255,0.1); color: white;" onclick="resetForm()">إلغاء التعديل</button>
+                </form>
+            </div>
+
+            <!-- List of Properties -->
+            <div class="admin-list-panel">
+                <h3 style="margin-bottom: 1.5rem;">العقارات الحالية</h3>
+                <div id="admin-list">
+                    <!-- Items injected by JS -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
